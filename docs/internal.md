@@ -136,6 +136,9 @@ So the rows use `Alternate1` (1). Rows are added in a postfix on `GameplaySettin
 `SettingsScreen.Initialize` once per scene load, and on init for screens that already exist (hot reload). They are
 named `DRT_*` and removed on unload the same way as in Display & UI Tweaks.
 
+The adding, removal and reference cleanup are in `src/Shared/SettingsRowsKit.cs`, a vendored copy of the workspace's
+`mods/Shared/SettingsRowsKit.cs` (synced by `mods/Shared/sync-shared.ps1`; the build warns when they differ).
+
 ## UI assets
 
 `static_scenes_all_*.bundle`: `ActivityVendorWindow` (path_id 259, NPC board) and `ActivityWindow` (258, Quests menu)
