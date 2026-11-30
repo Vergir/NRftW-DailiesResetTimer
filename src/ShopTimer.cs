@@ -16,10 +16,7 @@ namespace DailiesResetTimer;
 internal static class ShopTimer
 {
     private const string LabelName = "DRT_RestockTimer";
-    private const float RescanInterval = 2f;
-
     private static LimitedStockVendorScreen? _screen;
-    private static float _nextRescan;
 
     public static void Update()
     {
@@ -66,10 +63,8 @@ internal static class ShopTimer
     private static LimitedStockVendorScreen? FindScreen()
     {
         if (_screen != null) return _screen;
-        if (Time.unscaledTime < _nextRescan) return null;
-        _nextRescan = Time.unscaledTime + RescanInterval;
-        foreach (var s in Resources.FindObjectsOfTypeAll<LimitedStockVendorScreen>())
-            if (s != null && s.gameObject.scene.IsValid()) { _screen = s; break; }
+        var s = Screens.Menu?.LimitedStockVendorScreen;
+        _screen = s != null ? s : null;
         return _screen;
     }
 

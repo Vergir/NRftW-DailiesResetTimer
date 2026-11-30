@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Il2CppMoon.Forsaken;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -22,25 +21,20 @@ internal static class VendorScreenTimers
     private const string WeeklyHeaderClass = "weeklycount";
     private const string ShownMarker = "drt-shown";   // our inline styles are set on this container
     private const string Placeholder = "--:--";
-    private const float RescanInterval = 2f;
 
-    private static readonly List<ActivityVendorScreenPanel> _panels = new List<ActivityVendorScreenPanel>();
-    private static float _nextRescan;
 
     public static void Update()
     {
-        if (Time.unscaledTime >= _nextRescan || _panels.Exists(p => p == null))
-        {
-            _nextRescan = Time.unscaledTime + RescanInterval;
-            _panels.Clear();
-            foreach (var p in Resources.FindObjectsOfTypeAll<ActivityVendorScreenPanel>())
-                if (p != null && p.gameObject.scene.IsValid()) _panels.Add(p);
-        }
-        foreach (var p in _panels)
-        {
-            var screen = p != null ? p.Screen : null;
-            if (screen != null && screen.IsVisible) UpdateScreen(screen);
-        }
+        var menu = Screens.Menu;
+        if (menu == null) return;
+        UpdatePanel(menu.BountyVendorScreen);
+        UpdatePanel(menu.ChallengeVendorScreen);
+    }
+
+    private static void UpdatePanel(ActivityVendorScreenPanel? p)
+    {
+        var screen = p != null ? p.Screen : null;
+        if (screen != null && screen.IsVisible) UpdateScreen(screen);
     }
 
     private static void UpdateScreen(ActivityVendorScreen screen)
@@ -72,7 +66,6 @@ internal static class VendorScreenTimers
                 if (container != null && container.ClassListContains(ShownMarker)) Hide(container, label);
             }
         }
-        _panels.Clear();
     }
 
     private static void Show(VisualElement container, Label label)

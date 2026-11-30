@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+* Fixed a stutter every 2 seconds: the mod searched the whole game for its screens, which took 40-50 ms in the open
+  world. It now reads them from the game's player menu directly.
+
 ## 1.0.0
 
 First public release.

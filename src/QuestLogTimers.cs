@@ -13,10 +13,7 @@ internal static class QuestLogTimers
 {
     // Found by name rather than remembered, so a hot-reloaded build finds (and replaces) the old build's label.
     private const string LabelName = "DRT_QuestLogResetTimer";
-    private const float RescanInterval = 2f;
-
     private static ActivityScreenPanel? _panel;
-    private static float _nextRescan;
 
     public static void Update()
     {
@@ -51,10 +48,8 @@ internal static class QuestLogTimers
     private static ActivityScreenPanel? FindPanel()
     {
         if (_panel != null) return _panel;
-        if (Time.unscaledTime < _nextRescan) return null;
-        _nextRescan = Time.unscaledTime + RescanInterval;
-        foreach (var p in Resources.FindObjectsOfTypeAll<ActivityScreenPanel>())
-            if (p != null && p.gameObject.scene.IsValid()) { _panel = p; break; }
+        var p = Screens.Menu?.ActivityScreen;
+        _panel = p != null ? p : null;
         return _panel;
     }
 

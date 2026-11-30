@@ -96,6 +96,11 @@ weekly progress bar.
   `AlwaysShowFullTime` setting ("5d 08h 53m 10s"), with each digit group in
   `<mspace=0.6em>` so right-aligned or centered text does not shift as digits change. TextMeshPro and UI Toolkit
   both render the tag.
+* `Screens`: all four screens come from the game's own references, `PlayerUIService.Instance.PlayerMenu`
+  (`ActivityScreen`, `BountyVendorScreen`, `ChallengeVendorScreen`, `LimitedStockVendorScreen`). Never search for them:
+  `Resources.FindObjectsOfTypeAll` walks every loaded object, ~15 ms per call in the open world. 1.0.0 searched up to
+  three times every 2 s, which was a 40-47 ms stutter every 2 s (measured with a frame logger, 2026-11-29). The cleanup paths
+  (`Remove` / `Restore`, on unload or a switch turned off) still search once, so they also find an old build's labels.
 * Everything runs from `OnLateUpdate`, 5 times a second. `OnLateUpdate` runs after the screens' own `Update` and before
   the UI renders. The only Harmony patch adds the settings rows. It is applied by the mod's own `PatchAll`; `[assembly: HarmonyDontPatchAll]` stops MelonLoader from applying it a second time (and when `Enabled = false`). Turning a switch off removes that screen's text once.
 
